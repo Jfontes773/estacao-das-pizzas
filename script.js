@@ -33,7 +33,7 @@ $('enviar').onclick=()=>{
  let m='Olá! Gostaria de fazer o seguinte pedido:\n\n'+cart.map(i=>'• '+linha(i)).join('\n')+'\n\nTotal: '+rs(soma())+'\n\nNome: '+nome+'\nReceber por: Retirada';
  if(hora)m+='\nHorário: '+hora;
  if(obs)m+='\nObservações: '+obs;
- window.open('https://wa.me/5562999446909?text='+encodeURIComponent(m),'_blank');
+ window.open('https://wa.me/5562994369566?text='+encodeURIComponent(m),'_blank');
 };
 draw();
 })();
