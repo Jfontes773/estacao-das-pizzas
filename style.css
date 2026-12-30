@@ -509,3 +509,25 @@ section {
 #cart{list-style:none}#cart li{padding:.8rem 0;border-bottom:var(--border)}
 #cart button{background:none;color:#ff8a80;cursor:pointer;text-decoration:underline;font-size:1.5rem}
 #total{font-size:2.2rem;font-weight:700}#erro{color:#ff8a80}
+
+/* ===== identidade da logo ===== */
+:root{--main-color:#e3304f;--bg:#0f1a35;--bg-card:#162447;--gold:#ffd66b;--border:.1rem solid rgba(255,214,107,.35)}
+.heading,.menu .box .price,#total{color:var(--gold)}
+.header{border-bottom:.5rem dotted var(--gold)}
+.header .logo img{height:7rem;border-radius:0;display:block}
+.home{justify-content:space-between;gap:3rem;flex-wrap:wrap-reverse;padding-top:11rem;padding-bottom:4rem}
+.home::before{background:radial-gradient(circle at 75% 50%,rgba(15,26,53,.5),rgba(15,26,53,.92))}
+.sign{position:relative;z-index:2;margin:auto;transform-origin:top center;animation:balanca 2.4s ease-out}
+.sign img{display:block;width:min(42rem,80vw);animation:brilho 2.8s ease-in-out infinite alternate;transition:none}
+@keyframes balanca{0%{transform:translateY(-6rem) rotate(-9deg);opacity:0}30%{transform:rotate(6deg);opacity:1}55%{transform:rotate(-3deg)}78%{transform:rotate(1.5deg)}100%{transform:none}}
+@keyframes brilho{from{filter:drop-shadow(0 0 .6rem rgba(255,214,107,.35))}to{filter:drop-shadow(0 0 2.8rem rgba(255,214,107,.85))}}
+@media(prefers-reduced-motion:reduce){.sign,.sign img{animation:none}}
+
+/* livro de fotos */
+.menu .box-container.book{display:grid;grid-template-columns:minmax(0,34rem);justify-content:center;perspective:140rem}
+.menu .box-container.book .box{grid-area:1/1;transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .9s ease-in-out,visibility 0s;border-left:.6rem solid var(--gold);box-shadow:.4rem .4rem 1.5rem rgba(0,0,0,.5)}
+.menu .box-container.book .box.virada{transform:rotateY(-180deg);visibility:hidden;transition:transform .9s ease-in-out,visibility 0s .9s}
+.book .box img{width:22rem;height:22rem;max-width:100%}
+.pager{display:flex;justify-content:center;align-items:center;gap:2rem;color:#fff;font-size:1.6rem;margin-top:1rem}
+.pager button:disabled{opacity:.35;cursor:default}
+@media(prefers-reduced-motion:reduce){.menu .box-container.book .box{transition:none}}

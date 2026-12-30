@@ -37,3 +37,27 @@ $('enviar').onclick=()=>{
 };
 draw();
 })();
+
+/* destaques em formato de livro */
+(()=>{
+const book=document.querySelector('#menu .box-container');
+const pages=[...book.children];
+let atual=0,x=null;
+book.classList.add('book');
+const nav=document.createElement('div');
+nav.className='pager';
+nav.innerHTML='<button type="button" class="btn">‹ Voltar</button><span></span><button type="button" class="btn">Virar ›</button>';
+book.after(nav);
+const [ant,prox]=nav.querySelectorAll('button'),num=nav.querySelector('span');
+function mostrar(n){
+ atual=Math.max(0,Math.min(pages.length-1,n));
+ pages.forEach((p,i)=>{p.classList.toggle('virada',i<atual);p.style.zIndex=pages.length-i;p.inert=i!==atual});
+ ant.disabled=atual===0;prox.disabled=atual===pages.length-1;
+ num.textContent=(atual+1)+' / '+pages.length;
+}
+ant.onclick=()=>mostrar(atual-1);
+prox.onclick=()=>mostrar(atual+1);
+book.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
+book.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)mostrar(atual+(d<0?1:-1))});
+mostrar(0);
+})();
